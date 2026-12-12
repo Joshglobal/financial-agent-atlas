@@ -6,6 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Financial Agent Atlas</title>
+<meta name="description" content="Explore financial tools and research questions about AI, market data and backtests. Read experiments by Josh Han.">
 <style>
 :root{--ink:#142638;--muted:#53677a;--blue:#124abc;--line:#d8e0e7;--paper:#f8fafb;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
 *{box-sizing:border-box}
@@ -89,6 +90,10 @@ header .label{display:none}.art svg{max-width:76%}
 .field{min-width:0;width:100%}select{width:100%}.open{grid-template-columns:1fr;gap:8px}.open>svg{display:none}
 .question{font-size:14px}.item{align-items:flex-start;gap:0}.bookmark{margin-top:8px}dialog{padding:20px}
 }
+.note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:15px;text-decoration:none}
+.note .label{color:var(--blue);font-weight:600}
+.note:hover .note-title{text-decoration:underline}
+@media(max-width:700px){.note{display:block}.note .label{display:block;margin-bottom:3px}}
 </style>
 </head>
 <body>
@@ -109,6 +114,7 @@ header .label{display:none}.art svg{max-width:76%}
   <section class="intro">
     <h1>What would you check first?</h1>
     <p>A field guide to AI and markets. Pick a tool, read the source and test one assumption.</p>
+    <a class="note" href="https://github.com/Joshglobal/financial-agent-atlas/blob/main/research/01-what-did-the-agent-know.md" target="_blank" rel="noopener noreferrer"><span class="label">Field note 01</span><span class="note-title">A right answer from the wrong price ↗</span></a>
   </section>
   <div class="label" style="margin-bottom:10px">Latest additions</div>
   <section aria-label="Latest additions" class="cards" id="featured"></section>

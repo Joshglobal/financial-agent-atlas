@@ -2,9 +2,13 @@
 
 **60 tools for AI and markets, each with one question worth asking before you trust the output.**
 
-[Browse the directory](DIRECTORY.md) · [Download ZIP](https://github.com/Joshglobal/financial-agent-atlas/archive/refs/heads/main.zip) · [Explore the data](atlas.json)
+[Open the live Atlas](https://joshglobal.github.io/financial-agent-atlas/) · [Browse on GitHub](DIRECTORY.md) · [Download ZIP](https://github.com/Joshglobal/financial-agent-atlas/archive/refs/heads/main.zip) · [Explore the data](atlas.json)
 
 A filing assistant can cite the wrong quarter. A spreadsheet can balance with the wrong assumptions. A backtest can count fills that never happened. This guide pairs each project with a concrete way to investigate where its answer could go wrong.
+
+**[Field note 01 · A right answer from the wrong price](research/01-what-did-the-agent-know.md)**
+
+One rule got five of seven comparisons right. It used the right update only four times. [Try the exercise](https://github.com/Joshglobal/market-quote-check) with your own assistant.
 
 ![Atlas preview showing three featured tools, search, filters and research questions](preview.png)
 
