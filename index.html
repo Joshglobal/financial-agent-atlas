@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Financial Agent Atlas</title>
+<style>
+:root{--ink:#142638;--muted:#53677a;--blue:#124abc;--line:#d8e0e7;--paper:#f8fafb;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.wrap{max-width:1250px;margin:auto;padding:0 48px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{border:0;background:none;padding:0;text-align:left}
+:focus-visible{outline:3px solid #518aff;outline-offset:3px}
+a{color:var(--blue);text-underline-offset:3px}
+svg{display:block;flex:none}
+h1,h2,h3,p{margin:0}
+header,.row,.toolbar,.end,.links,footer{display:flex;align-items:center;gap:12px}
+header,footer,.end{justify-content:space-between}
+header{padding:27px 0 23px;border-bottom:1px solid var(--line)}
+header b{letter-spacing:-.9px;font-size:23px}
+.logo{color:var(--blue)}
+.label,.number{font:500 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.save,.action,.field{background:white;box-shadow:0 1px 2px #213a5210;border:1px solid #cbd6df;border-radius:8px;min-height:42px}
+.save,.action{font-size:14px;font-weight:550;padding:10px 14px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.save:hover,.action:hover,.bookmark:hover,.close:hover{background:#eaf1ff;color:var(--blue)}
+[aria-pressed=true],.bookmark[aria-pressed=true]{color:var(--blue);background:#e9f0ff;border-color:#aec5ff}
+[aria-pressed=true] svg{fill:currentColor}
+.intro{padding:38px 0 23px}
+h1{font-size:clamp(30px,3.6vw,46px);line-height:1.11;letter-spacing:-1.7px;font-weight:620;margin-bottom:12px}
+.intro p,.item p,footer,.empty,dialog p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feature{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.feature:hover{border-color:var(--blue)}
+.art{width:100%;height:104px;background:var(--tint);color:var(--accent);display:grid;place-items:center;position:relative;background-image:radial-gradient(#19395f1a .8px,transparent .8px);background-size:12px 12px}
+.number{position:absolute;left:16px;top:12px;color:inherit}
+.caption{display:block;padding:18px 20px 21px;width:100%}
+.caption .label{display:block;color:var(--accent);font-weight:600;margin-bottom:5px}
+.caption strong,.item strong{display:block;letter-spacing:-.55px;font-weight:620;overflow-wrap:anywhere}
+.caption strong{font-size:20px}
+.caption .sub{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+.directory{padding-top:40px}
+h2{font-size:25px;letter-spacing:-.8px;font-weight:620}
+.toolbar{flex-wrap:wrap;margin-bottom:16px}
+.field{display:flex;gap:10px;align-items:center;padding:0 13px;font-size:14px}
+.search{flex:1;min-width:210px}
+input,select{border:none;background:transparent;max-width:100%;height:40px;min-width:0}
+input{flex:1;width:100%}
+input::placeholder{color:#657688}
+.field:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.field :focus{outline:none}
+.count{color:var(--muted);font:12px var(--mono);margin-left:4px}
+.list{border-block:1px solid var(--line)}
+.item{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.item:last-child{border-bottom:0}
+.open{flex:1;display:grid;grid-template-columns:28% 1fr 22px;gap:18px;align-items:center;padding:15px 0;min-width:0}
+.open:hover strong{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.item strong{font-size:17px;letter-spacing:-.35px}
+.item small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.question{font-size:15px;line-height:1.45;max-width:650px}
+.bookmark,.close{padding:11px;border-radius:8px;color:var(--muted)}
+.empty{padding:35px 0}
+footer{padding:25px 0 55px;font-size:13px;align-items:baseline;flex-wrap:wrap}
+footer p{max-width:700px}
+dialog{width:min(530px,94vw);border-radius:16px;padding:28px 30px 32px;border:1px solid var(--line);color:var(--ink);box-shadow:0 20px 80px #071c4326;max-height:90dvh;overflow-wrap:anywhere}
+dialog::backdrop{background:#17263b66}
+dialog h2{font-size:27px;margin:5px 0 12px;line-height:1.24}
+dialog p{font-size:15px;margin-bottom:14px}
+dialog blockquote{font-size:18px;margin:20px 0;padding:18px;background:#edf4ff;border-left:3px solid var(--blue)}
+blockquote span{display:block;margin-bottom:8px;color:var(--blue)!important}
+dialog .links{font-size:14px;flex-wrap:wrap;margin-top:16px}
+dialog .label{letter-spacing:.65px}
+.action{background:var(--blue);color:white;text-decoration:none;border-color:var(--blue)}
+dialog .actions{margin-top:22px;flex-wrap:wrap}
+@media(max-width:905px){
+.wrap{padding:0 25px}.caption{padding:14px}.cards{gap:11px}.caption strong{font-size:17px}.caption svg{display:none}
+header .label{display:none}.art svg{max-width:76%}
+}
+@media(max-width:700px){
+.wrap{padding:0 17px}header{padding:17px 0;gap:6px}header b{font-size:18px;line-height:1.12}
+.logo{width:25px}.row{gap:8px}.intro{padding:27px 0 20px}.intro p{font-size:15px}
+.save{padding:9px;font-size:13px;white-space:nowrap}.cards{grid-template-columns:1fr}
+.feature{flex-direction:row;align-items:stretch}.art{width:23%;height:auto;flex:none}.art svg{max-width:100%;height:78px}.number,.caption .sub{display:none}
+.caption{padding:13px}.caption .label{font-size:10px}.caption svg{display:block}
+.caption strong{font-size:16px}.directory{padding-top:28px}.toolbar{gap:9px}.toolbar h2{width:100%;font-size:22px}
+.field{min-width:0;width:100%}select{width:100%}.open{grid-template-columns:1fr;gap:8px}.open>svg{display:none}
+.question{font-size:14px}.item{align-items:flex-start;gap:0}.bookmark{margin-top:8px}dialog{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="row">
+    <svg viewBox="0 0 36 36" width="35" height="35" class="logo" aria-hidden="true">
+      <path fill="currentColor" d="M1 10 18 1 35 10 18 19Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="3" d="m2 18 16 8 16-8M2 25l16 8 16-8"/>
+    </svg>
+    <b>Financial Agent Atlas</b>
+  </div>
+  <div class="row"><span id="edition" class="label"></span>
+    <button id="saved" class="save" aria-pressed="false"></button>
+  </div>
+</header>
+<main>
+  <section class="intro">
+    <h1>What would you check first?</h1>
+    <p>A field guide to AI and markets. Pick a tool, read the source and test one assumption.</p>
+  </section>
+  <div class="label" style="margin-bottom:10px">Latest additions</div>
+  <section aria-label="Latest additions" class="cards" id="featured"></section>
+  <section class="directory" aria-labelledby="title">
+    <div class="toolbar">
+      <h2 id="title">Directory <span class="count" id="count" role="status"></span></h2>
+      <label class="field search">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+        <input type="search" placeholder="Search tools, topics or questions" aria-label="Search directory" id="search">
+      </label>
+      <label class="field"><select id="area" aria-label="Filter by area"><option value="">All areas</option></select></label>
+    </div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+<footer>
+  <p>This is an educational directory. Inclusion implies no endorsement. Access, fees and behavior can change. <span id="storage"></span></p>
+  <a href="https://github.com/Joshglobal/financial-agent-atlas" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+</footer>
+</div>
+<dialog id="detail" aria-labelledby="toolname"></dialog>
+<script>
+'use strict';
+const data = {"updated":"2026-12-13","featured":["awesome-chatgpt-trading","deepfinance","monte"],"areas":["Research agents","Market data","Portfolios","Backtesting","Execution","Agent infrastructure"],"tools":[{"id":"ai-berkshire","name":"ai-berkshire","area":"Research agents","url":"https://github.com/xbtlin/ai-berkshire","purpose":"Use Claude Code or Codex to draft a company analysis and challenge its central assumptions.","question":"Does the opposing case cite independent evidence that could overturn the original thesis?","evidence":"Project repository","updated":"2026-11-14"},{"id":"awesome-chatgpt-trading","name":"awesome-chatgpt-trading","area":"Research agents","url":"https://github.com/51bodila/awesome-chatgpt-trading","via":"https://x.com/51bodila/status/2131510522814091535","purpose":"Learn quantitative trading with 51bodila\u2019s course, then inspect how a team of agents debates a trade idea.","question":"Can you reproduce one backtest with fixed inputs before the agents interpret its results?","notes":"The README lists 13 backtests. This atlas has not run them. The separate agent workflow can incur model fees and send live orders through a broker. Check which mode is active.","updated":"2026-12-13","evidence":"Project repository","reference":"https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/README.md#L39","category":"Trading course","caption":"Follow a trade idea from a lesson to a backtest and an agent debate."},{"id":"claude-for-financial-services","name":"Claude for Financial Services","area":"Research agents","url":"https://github.com/anthropics/financial-services","purpose":"Adapt Anthropic\u2019s reference workflows for banking research, company analysis and reconciling financial records.","question":"Which source documents and connector permissions does the chosen workflow require to reproduce an example?","evidence":"Project repository","updated":"2026-11-06"},{"id":"daily-stock-analysis","name":"daily_stock_analysis","area":"Research agents","url":"https://github.com/ZhuLinsen/daily_stock_analysis","purpose":"Collect market news and stock analysis into scheduled reports, dashboards and notifications.","question":"Does each report distinguish publication time from the local exchange\u2019s closing time?","evidence":"Project repository","updated":"2026-11-06"},{"id":"deepfinance","name":"DeepFinance","area":"Research agents","url":"https://www.juliusresearch.ai/blog/deep-finance","via":"https://x.com/0interestrates/status/2118473925902635507","reference":"https://arxiv.org/abs/2611.10926","purpose":"See how Julius Research evaluates AI on 21 private equity and investment banking tasks involving documents and spreadsheets.","question":"How does the benchmark score a correct spreadsheet value when the model cannot justify the assumption behind it?","notes":"Julius grades both the work process and the deliverable. Compare the task mix, model setup and grading criteria. A rubric score cannot establish trading performance.","updated":"2026-12-13","evidence":"Benchmark study","category":"Finance benchmark","caption":"Inspect how AI handles 21 investment banking and private equity tasks."},{"id":"donut-d0","name":"Donut D0","area":"Research agents","url":"https://getdonut.ai/","purpose":"Explore how Donut D0 combines conversational research, market alerts and execution across crypto markets.","question":"Can you enable market monitoring without giving the agent authority to place an order?","evidence":"Product page","updated":"2026-12-13"},{"id":"drex-for-finance","name":"Drex for Finance","area":"Research agents","url":"https://www.nace.ai/drex/finance","purpose":"Explore specialized models for reviewing financial filings, evaluating credit applications and flagging possible fraud.","question":"Which evaluation datasets reflect the applicant population or document types you intend to study?","evidence":"Product page","updated":"2026-11-06"},{"id":"everything-claude-trading","name":"Everything Claude Trading","area":"Research agents","url":"https://github.com/brainbytes-dev/everything-claude-trading","purpose":"Browse Claude Code skills for portfolio analysis, derivatives research and quantitative risk calculations.","question":"Which examples include an independent calculation you can reproduce with the same inputs?","evidence":"Project repository","updated":"2026-11-06"},{"id":"fingpt","name":"FinGPT","area":"Research agents","url":"https://github.com/AI4Finance-Foundation/FinGPT","purpose":"Study how financial language models are trained and evaluated on tasks such as sentiment classification.","question":"Were duplicate news stories removed across training and test sets before sentiment evaluation?","evidence":"Project repository","updated":"2026-11-14"},{"id":"fiscal-ai","name":"Fiscal.ai","area":"Research agents","url":"https://fiscal.ai/","purpose":"Review a public company\u2019s reported financial statements alongside analyst estimates in one research terminal.","question":"Can you retrieve the figures and estimates that were available on a particular past date?","evidence":"Product page","updated":"2026-11-06"},{"id":"gemini-for-financial-services","name":"Gemini for financial services","area":"Research agents","url":"https://cloud.google.com/ai/financial-services","purpose":"Explore how financial institutions connect Gemini to research materials for credit and portfolio analysis.","question":"Do retrieved documents respect each analyst\u2019s existing access permissions throughout the workflow?","evidence":"Product page","updated":"2026-11-06"},{"id":"kronos","name":"Kronos","area":"Research agents","url":"https://github.com/shiyu-coder/Kronos","purpose":"Explore a forecasting model that takes sequences of market price bars as input.","question":"How do forecasts compare with repeating the last observed price over the same horizon?","evidence":"Project repository","updated":"2026-11-06"},{"id":"minara","name":"Minara","area":"Research agents","url":"https://minara.ai/","purpose":"Describe a trading idea in plain language and compare its historical simulation with a buy-and-hold baseline.","question":"Do both simulations start on the same date and use the same fees and reinvestment assumptions?","evidence":"Product page","updated":"2026-12-13"},{"id":"senpi","name":"Senpi","area":"Research agents","url":"https://senpi.ai/","purpose":"Explore an AI trading assistant for Hyperliquid and compare its chat and simulation features.","question":"Which actions can the assistant take without requesting a second confirmation?","evidence":"Product page","updated":"2026-12-13","reference":"https://senpi.ai/pricing"},{"id":"surf-asksurf","name":"Surf (AskSurf)","area":"Research agents","url":"https://docs.asksurf.ai/overview","purpose":"Explore crypto wallet activity and US equity data through chat or a data connection.","question":"Which source and observation time accompany each returned balance or market quote?","evidence":"Provider documentation","updated":"2026-11-06"},{"id":"tradingagents","name":"TradingAgents","area":"Research agents","url":"https://github.com/TauricResearch/TradingAgents","purpose":"Ask a company research question in the terminal and follow the numbered sources for the figures in the answer.","question":"Do the cited filing, reporting period and units support the exact figure in the answer?","evidence":"Project repository","updated":"2026-12-13"},{"id":"vibe-trading","name":"Vibe-Trading","area":"Research agents","url":"https://github.com/HKUDS/Vibe-Trading","purpose":"Follow an agent\u2019s research idea into a historical backtest and inspect the resulting experiment.","question":"Can you rerun an experiment with the original data, settings and generated code?","evidence":"Project repository","updated":"2026-11-06"},{"id":"alpha-vantage","name":"Alpha Vantage","area":"Market data","url":"https://www.alphavantage.co/","purpose":"Combine equity data with exchange rates, commodities and economic indicators in one research workflow.","question":"Which timestamps, time zones and adjustment rules apply to each series?","evidence":"Product page","updated":"2026-11-06"},{"id":"cryptofeed","name":"Cryptofeed","area":"Market data","url":"https://github.com/bmoscon/cryptofeed","purpose":"Cryptofeed streams trades and order book updates from multiple cryptocurrency exchanges over WebSocket connections.","question":"How does each connector rebuild the order book after a gap in updates?","evidence":"Project repository","updated":"2026-11-06"},{"id":"cryptorank","name":"CryptoRank","area":"Market data","url":"https://cryptorank.io/","purpose":"Follow a token\u2019s fundraising history, vesting schedule and upcoming supply unlocks.","question":"Does the dataset distinguish scheduled unlocks from tokens that have already moved onchain?","evidence":"Product page","updated":"2026-11-06"},{"id":"factset-mcp","name":"FactSet Portfolio Analytics MCP","area":"Market data","url":"https://developer.factset.com/mcp/factset-portfolio-analytics-mcp","purpose":"Retrieve portfolio performance, attribution and risk reports from FactSet through an agent.","question":"Which benchmark, date range and portfolio version underpin the attribution figures?","evidence":"Provider documentation","updated":"2026-12-13"},{"id":"financial-datasets","name":"Financial Datasets","area":"Market data","url":"https://www.financialdatasets.ai/","purpose":"Match reported company financials and earnings figures to the filings that support them.","question":"Can each figure be traced to a filing date, reporting period and source document?","evidence":"Product page","updated":"2026-11-06"},{"id":"fred-and-alfred","name":"FRED and ALFRED","area":"Market data","url":"https://fred.stlouisfed.org/docs/api/fred/","purpose":"Reconstruct what an economic indicator showed on a past date, before later revisions.","question":"Which release was available on the observation date, and when did the next revision arrive?","evidence":"Provider documentation","updated":"2026-11-06"},{"id":"loris-data-api","name":"Loris data API","area":"Market data","url":"https://loris.tools/api","purpose":"Compare funding snapshots with settlement events, open interest and order book depth.","question":"How does the eight-hour funding figure compare with the exchange\u2019s actual settlement interval?","evidence":"Product page","updated":"2026-12-01"},{"id":"lseg-mcp","name":"LSEG MCP","area":"Market data","url":"https://www.lseg.com/en/solutions/ai-finance-solutions/lseg-mcp","purpose":"Retrieve licensed company estimates, Reuters reporting and fixed income data through an agent.","question":"Which datasets can the account access, and how recently was each estimate updated?","evidence":"Product page","updated":"2026-11-06"},{"id":"openbb","name":"OpenBB","area":"Market data","url":"https://openbb.co/","purpose":"OpenBB brings financial data from multiple providers into research scripts, dashboards and AI assistants.","question":"Can a researcher identify the original provider and observation timestamp for each data point?","evidence":"Product page","updated":"2026-11-06"},{"id":"radon","name":"Radon","area":"Market data","url":"https://radon.run/","purpose":"Compare options volatility with reported activity from trades that took place away from public exchanges.","question":"How does the terminal distinguish the time of a trade from its reporting time?","evidence":"Product page","updated":"2026-11-06"},{"id":"s-p-global-ai-data-portal","name":"S\u0026P Global AI Data Portal","area":"Market data","url":"https://www.spglobal.com/market-intelligence/en/solutions/artificial-intelligence/ai-ready-data","purpose":"Query company fundamentals, analyst consensus and credit information through a shared data portal.","question":"Can the response identify the underlying dataset and date for each returned value?","evidence":"Product page","updated":"2026-11-06"},{"id":"sec-edgar","name":"SEC EDGAR","area":"Market data","url":"https://www.sec.gov/search-filings/edgar-application-programming-interfaces","purpose":"Retrieve a company\u2019s SEC filings and compare structured accounting facts across reports.","question":"Do the chosen accounting tags use matching units, reporting periods and filing versions?","evidence":"Provider documentation","updated":"2026-11-06"},{"id":"tardis-dev","name":"Tardis.dev","area":"Market data","url":"https://tardis.dev/","purpose":"Tardis.dev supplies historical exchange data for reconstructing order books and replaying trades and funding updates.","question":"Does the archive include a starting snapshot and uninterrupted updates for the selected market and date?","evidence":"Product page","updated":"2026-11-06"},{"id":"deploy-finance","name":"Deploy Finance","area":"Portfolios","url":"https://deploy.finance/","purpose":"Inspect how Deploy Finance delegates trading on Hyperliquid to an agent funded in USDC.","question":"What happens to existing positions and open orders when the user revokes an agent\u2019s permissions?","evidence":"Product page","updated":"2026-12-13"},{"id":"liminal","name":"Liminal","area":"Portfolios","url":"https://liminal.money/","purpose":"Compare customized hedged positions on Hyperliquid with the platform\u2019s separately issued tokenized products.","question":"What collateral backs each product, and who can redeem it under which conditions?","evidence":"Product page","updated":"2026-11-06"},{"id":"octav","name":"Octav","area":"Portfolios","url":"https://octav.fi/","purpose":"Review portfolio exposure and trace changes in value back to tagged transactions.","question":"How does the report classify a transfer between two addresses in the same portfolio?","evidence":"Product page","updated":"2026-11-06"},{"id":"plaid-investments","name":"Plaid Investments","area":"Portfolios","url":"https://plaid.com/docs/investments/","purpose":"Read holdings and transaction histories from investment accounts with the account holder\u2019s permission.","question":"How recently did each institution refresh its holdings, and are pending transactions included?","evidence":"Provider documentation","updated":"2026-12-13"},{"id":"quantstats","name":"QuantStats","area":"Portfolios","url":"https://github.com/ranaroussi/quantstats","purpose":"QuantStats turns a series of returns into reports covering drawdowns and other measures of risk.","question":"How does the report count recovery time when a drawdown extends beyond the sample?","evidence":"Project repository","updated":"2026-11-06"},{"id":"silvia","name":"Silvia","area":"Portfolios","url":"https://www.cfosilvia.com/","purpose":"Bring assets and debts together to review how individual balances contribute to total net worth.","question":"How does the dashboard handle duplicate accounts, stale balances and transfers between linked accounts?","evidence":"Product page","updated":"2026-11-06"},{"id":"skfolio","name":"skfolio","area":"Portfolios","url":"https://github.com/skfolio/skfolio","purpose":"Skfolio lets researchers compare portfolio allocation methods under specified constraints using cross-validation.","question":"Does each validation split estimate portfolio weights using only observations available before the test period?","evidence":"Project repository","updated":"2026-11-06"},{"id":"ai-trader","name":"AI-Trader","area":"Backtesting","url":"https://github.com/HKUDS/AI-Trader","purpose":"Compare agent experiments using tracked runs, paper trading records and a shared leaderboard.","question":"Did the compared agents use the same dates, data access, starting balances and transaction costs?","evidence":"Project repository","updated":"2026-11-14"},{"id":"freqtrade-freqai","name":"Freqtrade / FreqAI","area":"Backtesting","url":"https://github.com/freqtrade/freqtrade","purpose":"Freqtrade supports historical simulations and paper trading, while FreqAI adds model training and retraining.","question":"Does each retraining window exclude all data from the period being predicted?","evidence":"Project repository","updated":"2026-12-13"},{"id":"gs-quant","name":"gs-quant","area":"Backtesting","url":"https://github.com/goldmansachs/gs-quant","purpose":"The gs-quant toolkit supports financial instrument valuation, risk calculations and historical strategy tests in Python.","question":"Which calculations run locally, and which require access to an external market data service?","evidence":"Project repository","updated":"2026-11-06"},{"id":"hftbacktest","name":"HftBacktest","area":"Backtesting","url":"https://github.com/nkaz001/hftbacktest","purpose":"HftBacktest replays order book data to simulate how queue position and latency affect order fills.","question":"How does the queue model treat cancellations when individual order identifiers are missing?","evidence":"Project repository","updated":"2026-12-13"},{"id":"lean-quantconnect","name":"LEAN (QuantConnect)","area":"Backtesting","url":"https://github.com/QuantConnect/Lean","purpose":"QuantConnect\u2019s LEAN engine simulates how strategies respond to market events across different asset classes.","question":"How does the engine align timestamps when exchanges follow different trading calendars?","evidence":"Project repository","updated":"2026-12-13"},{"id":"machine-trading","name":"machine-trading","area":"Backtesting","url":"https://github.com/lgalabru/machine-trading","purpose":"Compare AI-generated strategies in hidden scenarios using an offline simulation of Solana markets.","question":"Can a second run reproduce the same order events from identical inputs?","evidence":"Project repository","updated":"2026-12-13"},{"id":"monte","name":"Monte","area":"Backtesting","url":"https://github.com/monad-xyz/monte","purpose":"Study order book replay and market making in Monte, a Rust and Python project from monad-xyz.","question":"If a trade reaches your quoted price, how much volume still has to clear ahead of your order?","notes":"The README describes order-by-order queues for detailed feeds and queue estimates for aggregated feeds. It also describes configurable latency and live execution. The atlas has not tested fill accuracy.","updated":"2026-12-13","evidence":"Project repository","reference":"https://github.com/monad-xyz/monte/blob/8e643771eef9eb7cbf61bd6509ae6e3004942f39/README.md#L22","category":"Market replay","caption":"Explore how queue position changes a simulated order fill."},{"id":"nautilustrader","name":"NautilusTrader","area":"Backtesting","url":"https://github.com/nautechsystems/nautilus_trader","purpose":"NautilusTrader combines Python and Rust for simulating market events and connecting strategies to multiple venues.","question":"Do historical replays and exchange connections deliver order updates in the same sequence?","evidence":"Project repository","updated":"2026-12-13"},{"id":"planar-jl","name":"Planar.jl","area":"Backtesting","url":"https://github.com/BubbleParticles/Planar.jl","purpose":"Study how a Julia trading framework tests strategy rules against historical data.","question":"Which order types and fill assumptions does the backtest support for the selected market?","evidence":"Project repository","updated":"2026-12-13"},{"id":"qlib","name":"Qlib","area":"Backtesting","url":"https://github.com/microsoft/qlib","purpose":"Compare quantitative models using a shared dataset, training pipeline and historical evaluation period.","question":"Are feature transformations fitted only on training data before the evaluation period begins?","evidence":"Project repository","updated":"2026-12-13"},{"id":"vectorbt","name":"VectorBT","area":"Backtesting","url":"https://github.com/polakowo/vectorbt","purpose":"VectorBT simulates many parameter combinations on the same historical data for side-by-side portfolio analysis.","question":"Can a signal calculated at the close trigger a simulated fill at that same close?","evidence":"Project repository","updated":"2026-11-06"},{"id":"ccxt","name":"CCXT","area":"Execution","url":"https://github.com/ccxt/ccxt","purpose":"CCXT provides a common interface for requesting market data, checking balances and submitting exchange orders.","question":"Which exchanges express order quantities in contracts instead of units of the underlying asset?","evidence":"Project repository","updated":"2026-11-06"},{"id":"interactive-brokers-apis","name":"Interactive Brokers APIs","area":"Execution","url":"https://www.interactivebrokers.com/campus/ibkr-api-page/web-api-trading/","purpose":"Compare Interactive Brokers interfaces for retrieving balances, requesting quotes and managing orders.","question":"Does a paper account receive live or delayed quotes for the instrument you are studying?","evidence":"Provider documentation","updated":"2026-12-13"},{"id":"pybit","name":"pybit","area":"Execution","url":"https://github.com/bybit-exchange/pybit","purpose":"Bybit\u2019s pybit connector gives Python applications access to exchange requests, streaming updates and spread orders.","question":"Which spread order events arrive over WebSocket, and which require a separate status request?","evidence":"Project repository","updated":"2026-11-06"},{"id":"tread","name":"Tread","area":"Execution","url":"https://www.tread.fi/","purpose":"Study how a large order gets split across exchanges or spread over time.","question":"If one exchange stops responding, how does the system account for outstanding orders there?","evidence":"Product page","updated":"2026-11-06"},{"id":"true-markets-trading-api","name":"True Markets trading API","area":"Execution","url":"https://truemarkets.co/","purpose":"Compare the ways a trading application or an assistant can submit spot orders to True Markets.","question":"Can you trace a submitted order through cancellation, rejection and partial fills?","evidence":"Product page","updated":"2026-11-06"},{"id":"valet","name":"Valet","area":"Execution","url":"https://github.com/pedrobraiti/agentic-trading-mcp","purpose":"Connect an assistant to quote, position and order tools for equities and spot crypto.","question":"Can the connection be restricted to reading quotes and positions without granting order permissions?","evidence":"Project repository","updated":"2026-11-06"},{"id":"vizier-trading-skill","name":"Vizier trading skill","area":"Execution","url":"https://github.com/pedrobraiti/vizier-trading-skill","purpose":"Trace how Vizier converts Scout research into calculated order quantities for Valet to handle.","question":"Can you inspect rounding, allocation limits and the proposed quantity before any order is submitted?","evidence":"Project repository","updated":"2026-11-06"},{"id":"alpaca-mcp","name":"Alpaca MCP","area":"Agent infrastructure","url":"https://alpaca.markets/mcp-server","purpose":"Connect an assistant to Alpaca market data, account information and order functions through MCP.","question":"How do you verify that the connected environment is a paper account before testing?","evidence":"Product page","updated":"2026-11-06"},{"id":"coinbase-agentkit","name":"Coinbase AgentKit","area":"Agent infrastructure","url":"https://github.com/coinbase/agentkit","purpose":"Give a software agent a wallet interface and a set of actions across supported blockchains.","question":"Which actions can the wallet provider refuse even if an agent requests them?","evidence":"Project repository","updated":"2026-12-13"},{"id":"nofx","name":"NOFX","area":"Agent infrastructure","url":"https://github.com/NoFxAiOS/nofx","purpose":"Inspect how a trading platform routes model decisions to exchange adapters and risk checks.","question":"What prevents an order outside the configured limits from reaching the exchange?","evidence":"Project repository","updated":"2026-11-14"},{"id":"openalice","name":"OpenAlice","area":"Agent infrastructure","url":"https://github.com/TraderAlice/OpenAlice","purpose":"Review how an assistant proposes, records and submits trading decisions through a broker connection.","question":"Which actions require explicit confirmation, and which can proceed autonomously?","evidence":"Project repository","updated":"2026-11-14"},{"id":"xero-mcp","name":"Xero MCP","area":"Agent infrastructure","url":"https://github.com/XeroAPI/xero-mcp-server","purpose":"Connect an assistant to accounting records such as invoices and contacts in Xero.","question":"Which organization is selected, and can the connection be restricted to reading records?","evidence":"Project repository","updated":"2026-11-06"}]};
+const $ = id => document.getElementById(id);
+const tools = new Map(data.tools.map(t => [t.id,t]));
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = path => '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>';
+const bookmark = icon('M4 3h12v15l-6-4-6 4Z');
+const arrow = icon('M3 10h14M11 4l6 6-6 6');
+const closeIcon = icon('M4 4l12 12M16 4 4 16');
+const link = (url,label,style='') => '<a class="'+style+'" target="_blank" rel="noopener noreferrer" href="'+escapeHTML(url)+'">'+escapeHTML(label)+' ↗</a>';
+const storeKey = 'financial-agent-atlas.saved.v1';
+let saved = new Set(), onlySaved = false;
+function storageWarning(){
+  $('storage').textContent='Your saved list is available only in this tab.';
+}
+try {
+  const ids = JSON.parse(localStorage.getItem(storeKey) || '[]');
+  saved = new Set(ids.filter(id => tools.has(id)));
+} catch {storageWarning()}
+
+function illustration(i){
+  const repeat = (n, draw) => Array.from({length:n}, (_,j)=>draw(j)).join('');
+  const shapes = [
+    repeat(8,j=>'<path d="M10 '+(37+j*6)+' C70 '+(90+j*2)+' 104 '+(-35+j*8)+' 180 '+(19+j*7)+'"/>'),
+    repeat(5,j=>'<path d="M34 '+(72-10*j)+'l61 -23 61 23 -61 23Z" fill="var(--tint)"/>') +
+      '<path d="M54 24l61 23M75 17l61 23M54 40l61 -23M75 47l61 -23"/>',
+    repeat(19,j=>{
+      const h = [8,13,16,25,18,32,47,41,65,78,39,50,36,25,17,26,12,18,7][j];
+      return '<path d="M'+(13+j*8.5)+' 86v-'+h+'" stroke-width="5" opacity="'+(j===9?1:.63)+'"/>';
+    })
+  ];
+  return '<svg viewBox="0 0 190 104" width="190" height="104" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true">'+shapes[i]+'</svg>';
+}
+
+function featured(){
+  const style = [['#174eb5','#e7efff'],['#036c5e','#def4ec'],['#a14413','#fff0dd']];
+  $('featured').innerHTML = data.featured.map((id,i)=>{
+    const [accent,tint] = style[i];
+    const {category,caption} = tools.get(id);
+    return `<button class="feature" data-open="${id}" style="--accent:${accent};--tint:${tint}">
+      <span class="art"><span class="number">0${i+1}</span>${illustration(i)}</span>
+      <span class="caption"><span class="label">${escapeHTML(category)}</span>
+      <span class="end"><strong>${escapeHTML(tools.get(id).name)}</strong>${arrow}</span>
+      <span class="sub">${escapeHTML(caption)}</span></span></button>`;
+  }).join('');
+}
+function saveButton(t,detail=false){
+  const label = saved.has(t.id)?'Unsave':'Save';
+  return `<button class="${detail?'save':'bookmark'}" data-save="${t.id}" aria-pressed="${saved.has(t.id)}" aria-label="${label} ${escapeHTML(t.name)}">${bookmark}${detail?label:''}</button>`;
+}
+function render(){
+  const area = $('area').value;
+  const words = $('search').value.trim().toLowerCase().split(/\s+/);
+  const results = data.tools.filter(t=>{
+    const text = Object.values(t).join(' ').toLowerCase();
+    return (!area||area===t.area) && (!onlySaved||saved.has(t.id)) && words.every(w=>text.includes(w));
+  }).sort((a,b)=>a.name.localeCompare(b.name,'en'));
+  $('saved').innerHTML = bookmark+' Saved ('+saved.size+')';
+  $('saved').setAttribute('aria-pressed',String(onlySaved));
+  $('count').textContent = results.length+' / '+data.tools.length;
+  $('list').innerHTML = results.map(t=>`<div class="item">
+    <button class="open" data-open="${t.id}">
+      <span><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.area)}</small></span>
+      <span class="question">${escapeHTML(t.question)}</span>${arrow}
+    </button>${saveButton(t)}</div>`).join('') ||
+    '<div class="empty">'+(onlySaved&&!saved.size?'Use the bookmark next to a tool to save it here.':'No tools match those filters.')+' <button id="reset"><u>Show all tools</u></button></div>';
+}
+function inspect(t){
+  const d = $('detail');
+  d.innerHTML = `<div class="end"><span class="label">${escapeHTML(t.area)}</span>
+    <button id="close" class="close" aria-label="Close details">${closeIcon}</button></div>
+    <h2 id="toolname">${escapeHTML(t.name)}</h2><p>${escapeHTML(t.purpose)}</p>
+    <blockquote><span class="label">What to check</span>${escapeHTML(t.question)}</blockquote>
+    ${t.notes?'<p>'+escapeHTML(t.notes)+'</p>':''}
+    <p class="label">${escapeHTML(t.evidence)} · Research note ${escapeHTML(t.updated)}</p>
+    <p style="font-size:13px">This entry is based on public sources. No hands-on testing or performance verification.</p>
+    <div class="row actions">${link(t.url,'Primary source','action')}${saveButton(t,true)}</div>
+    <div class="links">${t.reference?link(t.reference,'Further reading'):''}
+    ${t.via?link(t.via,'Post by @'+t.via.split('/')[3]):''}</div>`;
+  if(!d.open)d.showModal();
+  $('close').onclick = ()=>d.close();
+}
+$('area').append(...data.areas.map(area=>new Option(area,area)));
+$('edition').textContent = 'Updated '+data.updated;
+$('search').oninput = $('area').onchange = render;
+$('saved').onclick = ()=>{
+  onlySaved = !onlySaved;
+  $('search').value = $('area').value = '';
+  render();
+  $('title').scrollIntoView({block:'nearest'});
+};
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button');
+  if(!b)return;
+  if(b.id==='reset'){
+    onlySaved=false;
+    $('search').value=$('area').value='';
+    render();
+    $('search').focus();
+  }
+  if(b.dataset.open)inspect(tools.get(b.dataset.open));
+  const id=b.dataset.save;
+  if(!id)return;
+  if(saved.has(id))saved.delete(id);else saved.add(id);
+  try{localStorage.setItem(storeKey,JSON.stringify([...saved]))}catch{storageWarning()}
+  render();
+  const modal=$('detail').open;
+  if(modal)inspect(tools.get(id));
+  const focus=(modal?$('detail'):$('list')).querySelector('[data-save="'+id+'"]');
+  (focus||$('saved')).focus({preventScroll:true});
+});
+featured();
+render();
+</script>
+</body>
+</html>
