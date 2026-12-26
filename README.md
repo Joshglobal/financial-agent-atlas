@@ -1,6 +1,6 @@
 # Financial Agent Atlas
 
-**60 tools for AI and markets, each with one question worth asking before you trust the output.**
+**71 tools for AI and markets, each with one question worth asking before you trust the output.**
 
 [Open the live Atlas](https://joshglobal.github.io/financial-agent-atlas/) · [Browse on GitHub](DIRECTORY.md) · [Download ZIP](https://github.com/Joshglobal/financial-agent-atlas/archive/refs/heads/main.zip) · [Explore the data](atlas.json)
 

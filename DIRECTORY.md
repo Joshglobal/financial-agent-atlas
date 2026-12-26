@@ -1,6 +1,6 @@
 # Financial Agent Atlas
 
-60 tools · Updated 2026-12-26
+71 tools · Updated 2026-12-26
 
 [Research agents](#research-agents) · [Market data](#market-data) · [Portfolios](#portfolios) · [Backtesting](#backtesting) · [Execution](#execution) · [Agent infrastructure](#agent-infrastructure)
 
@@ -15,6 +15,16 @@ Use Claude Code or Codex to draft a company analysis and challenge its central a
 **Research question** · Does the opposing case cite independent evidence that could overturn the original thesis?
 
 Project repository · 2026-11-14
+
+### [ai-hedge-fund](https://github.com/virattt/ai-hedge-fund)
+
+Watch investor-persona agents analyze stocks while a portfolio manager agent combines their views into a decision.
+
+The README calls it an educational proof of concept that places no real trades. It keeps paper trading ledgers.
+
+**Research question** · Does the final decision change when you remove one persona agent?
+
+Project repository · 2026-12-26
 
 ### [awesome-chatgpt-trading](https://github.com/51bodila/awesome-chatgpt-trading)
 
@@ -34,6 +44,16 @@ Adapt Anthropic’s reference workflows for banking research, company analysis a
 
 Project repository · 2026-11-06
 
+### [Claude Trading Skills](https://github.com/tradermonty/claude-trading-skills)
+
+Use Claude skills for market regime checks, stock screening, backtest audits and a trade journal.
+
+The README says the skills support research and never authorize live trading.
+
+**Research question** · Does each backtest state its costs and data period before showing results?
+
+Project repository · 2026-12-26
+
 ### [daily\_stock\_analysis](https://github.com/ZhuLinsen/daily_stock_analysis)
 
 Collect market news and stock analysis into scheduled reports, dashboards and notifications.
@@ -51,6 +71,14 @@ Julius grades both the work process and the deliverable. Compare the task mix, m
 **Research question** · How does the benchmark score a correct spreadsheet value when the model cannot justify the assumption behind it?
 
 Benchmark study · 2026-12-13 · [Additional reference](https://arxiv.org/abs/2611.10926) · [Original post by @0interestrates](https://x.com/0interestrates/status/2118473925902635507)
+
+### [Dexter](https://github.com/virattt/dexter)
+
+Give a financial research question to an autonomous agent that plans tasks, pulls market data and checks its own work.
+
+**Research question** · Can you trace each figure in the answer to the data request that produced it?
+
+Project repository · 2026-12-26
 
 ### [Donut D0](https://getdonut.ai/)
 
@@ -88,6 +116,14 @@ Study how financial language models are trained and evaluated on tasks such as s
 
 Project repository · 2026-11-14
 
+### [FinRobot](https://github.com/AI4Finance-Foundation/FinRobot)
+
+Generate equity research reports with agents that leave calculations to deterministic code.
+
+**Research question** · Which numbers in the report come from code, and which come from the model?
+
+Project repository · 2026-12-26
+
 ### [Gemini Enterprise for Financial Services](https://cloud.google.com/ai/financial-services)
 
 Explore how financial institutions connect Gemini to research materials, skills and a financial research agent for credit and portfolio analysis.
@@ -105,6 +141,16 @@ Explore a forecasting model that takes sequences of market price bars as input.
 The model and fine-tuning scripts are published openly. The last commit before this review was on April 13, 2026.
 
 **Research question** · How do forecasts compare with repeating the last observed price over the same horizon?
+
+Project repository · 2026-12-26
+
+### [LangAlpha](https://github.com/ginlix-ai/langalpha)
+
+Run research and trading agents that work in your own brokerage account within permissions you set.
+
+The hosted version is in beta. Trades reach a real brokerage account when you connect one.
+
+**Research question** · Which actions can the agent take without a fresh approval from you?
 
 Project repository · 2026-12-26
 
@@ -232,6 +278,14 @@ In 2026 OpenBB formed the non-profit OpenBQ to steward its technology and announ
 
 Product page · 2026-12-26
 
+### [prediction-market-analysis](https://github.com/Jon-Becker/prediction-market-analysis)
+
+Analyze a large public dataset of Polymarket and Kalshi markets and trades with ready-made scripts.
+
+**Research question** · When was each market’s data collected, and are closed or delisted markets included?
+
+Project repository · 2026-12-26
+
 ### [Radon](https://radon.run/)
 
 Compare options volatility with reported activity from trades that took place away from public exchanges, then see how the terminal turns a view into a defined-risk trade.
@@ -346,6 +400,16 @@ Since December 25, 2026 the repository holds two separate projects. The README s
 
 Project repository · 2026-12-26
 
+### [FinRL](https://github.com/AI4Finance-Foundation/FinRL)
+
+Train and evaluate reinforcement learning trading agents on historical market data.
+
+The README points live and production use to its successor, FinRL-X.
+
+**Research question** · Does the test period sit entirely after the training period?
+
+Project repository · 2026-12-26
+
 ### [Freqtrade / FreqAI](https://github.com/freqtrade/freqtrade)
 
 Freqtrade supports historical simulations and paper trading, while FreqAI adds model training and retraining.
@@ -426,6 +490,14 @@ Compare quantitative models using a shared dataset, training pipeline and histor
 
 Project repository · 2026-12-13
 
+### [RD-Agent](https://github.com/microsoft/RD-Agent)
+
+Follow Microsoft’s agent as it proposes, codes and tests factors and models on Qlib.
+
+**Research question** · Are generated factors scored on a period the agent never saw while proposing them?
+
+Project repository · 2026-12-26
+
 ### [VectorBT](https://github.com/polakowo/vectorbt)
 
 VectorBT simulates many parameter combinations on the same historical data for side-by-side portfolio analysis.
@@ -444,6 +516,16 @@ CCXT provides a common interface for requesting market data, checking balances a
 
 Project repository · 2026-11-06
 
+### [Hummingbot](https://github.com/hummingbot/hummingbot)
+
+Build market making and execution bots that run across centralized and decentralized exchanges.
+
+Bots trade with real funds on connected exchanges. Condor, a separate project, adds Telegram and web controls.
+
+**Research question** · What does a strategy do when one venue’s order book feed lags or drops?
+
+Project repository · 2026-12-26
+
 ### [Interactive Brokers APIs](https://www.interactivebrokers.com/campus/ibkr-api-page/web-api-trading/)
 
 Compare Interactive Brokers interfaces for retrieving balances, requesting quotes and managing orders.
@@ -451,6 +533,14 @@ Compare Interactive Brokers interfaces for retrieving balances, requesting quote
 **Research question** · Does a paper account receive live or delayed quotes for the instrument you are studying?
 
 Provider documentation · 2026-12-13
+
+### [pmxt](https://github.com/pmxt-dev/pmxt)
+
+Request prediction market data and submit orders to Polymarket, Kalshi and other venues through one interface.
+
+**Research question** · How does it match one event across venues that word or settle it differently?
+
+Project repository · 2026-12-26
 
 ### [pybit](https://github.com/bybit-exchange/pybit)
 
@@ -519,6 +609,14 @@ Review how an assistant proposes, records and submits trading decisions through 
 **Research question** · Which actions require explicit confirmation, and which can proceed autonomously?
 
 Project repository · 2026-11-14
+
+### [TradeMemory protocol](https://github.com/mnemox-ai/tradememory-protocol)
+
+Give a trading agent a local memory of past fills that surfaces losing patterns before it acts.
+
+**Research question** · Can you see which past trades the agent was shown before each decision?
+
+Project repository · 2026-12-26
 
 ### [Valet](https://github.com/pedrobraiti/agentic-trading-mcp)
 

@@ -25,6 +25,17 @@
       "updated": "2026-11-14"
     },
     {
+      "id": "ai-hedge-fund",
+      "name": "ai-hedge-fund",
+      "area": "Research agents",
+      "url": "https://github.com/virattt/ai-hedge-fund",
+      "purpose": "Watch investor-persona agents analyze stocks while a portfolio manager agent combines their views into a decision.",
+      "question": "Does the final decision change when you remove one persona agent?",
+      "notes": "The README calls it an educational proof of concept that places no real trades. It keeps paper trading ledgers.",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "awesome-chatgpt-trading",
       "name": "awesome-chatgpt-trading",
       "area": "Research agents",
@@ -50,6 +61,17 @@
       "updated": "2026-11-06"
     },
     {
+      "id": "claude-trading-skills",
+      "name": "Claude Trading Skills",
+      "area": "Research agents",
+      "url": "https://github.com/tradermonty/claude-trading-skills",
+      "purpose": "Use Claude skills for market regime checks, stock screening, backtest audits and a trade journal.",
+      "question": "Does each backtest state its costs and data period before showing results?",
+      "notes": "The README says the skills support research and never authorize live trading.",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "daily-stock-analysis",
       "name": "daily_stock_analysis",
       "area": "Research agents",
@@ -73,6 +95,16 @@
       "evidence": "Benchmark study",
       "category": "Finance benchmark",
       "caption": "Inspect how AI handles 21 investment banking and private equity tasks."
+    },
+    {
+      "id": "dexter",
+      "name": "Dexter",
+      "area": "Research agents",
+      "url": "https://github.com/virattt/dexter",
+      "purpose": "Give a financial research question to an autonomous agent that plans tasks, pulls market data and checks its own work.",
+      "question": "Can you trace each figure in the answer to the data request that produced it?",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
     },
     {
       "id": "donut-d0",
@@ -117,6 +149,16 @@
       "updated": "2026-11-14"
     },
     {
+      "id": "finrobot",
+      "name": "FinRobot",
+      "area": "Research agents",
+      "url": "https://github.com/AI4Finance-Foundation/FinRobot",
+      "purpose": "Generate equity research reports with agents that leave calculations to deterministic code.",
+      "question": "Which numbers in the report come from code, and which come from the model?",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "gemini-for-financial-services",
       "name": "Gemini Enterprise for Financial Services",
       "area": "Research agents",
@@ -137,6 +179,17 @@
       "evidence": "Project repository",
       "updated": "2026-12-26",
       "notes": "The model and fine-tuning scripts are published openly. The last commit before this review was on April 13, 2026."
+    },
+    {
+      "id": "langalpha",
+      "name": "LangAlpha",
+      "area": "Research agents",
+      "url": "https://github.com/ginlix-ai/langalpha",
+      "purpose": "Run research and trading agents that work in your own brokerage account within permissions you set.",
+      "question": "Which actions can the agent take without a fresh approval from you?",
+      "notes": "The hosted version is in beta. Trades reach a real brokerage account when you connect one.",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
     },
     {
       "id": "minara",
@@ -285,6 +338,16 @@
       "notes": "In 2026 OpenBB formed the non-profit OpenBQ to steward its technology and announced that it is open-sourcing its full product suite."
     },
     {
+      "id": "prediction-market-analysis",
+      "name": "prediction-market-analysis",
+      "area": "Market data",
+      "url": "https://github.com/Jon-Becker/prediction-market-analysis",
+      "purpose": "Analyze a large public dataset of Polymarket and Kalshi markets and trades with ready-made scripts.",
+      "question": "When was each market’s data collected, and are closed or delisted markets included?",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "radon",
       "name": "Radon",
       "area": "Market data",
@@ -418,6 +481,17 @@
       "notes": "Since December 25, 2026 the repository holds two separate projects. The README says the hosted platform is under maintenance."
     },
     {
+      "id": "finrl",
+      "name": "FinRL",
+      "area": "Backtesting",
+      "url": "https://github.com/AI4Finance-Foundation/FinRL",
+      "purpose": "Train and evaluate reinforcement learning trading agents on historical market data.",
+      "question": "Does the test period sit entirely after the training period?",
+      "notes": "The README points live and production use to its successor, FinRL-X.",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "freqtrade-freqai",
       "name": "Freqtrade / FreqAI",
       "area": "Backtesting",
@@ -515,6 +589,16 @@
       "updated": "2026-12-13"
     },
     {
+      "id": "rd-agent",
+      "name": "RD-Agent",
+      "area": "Backtesting",
+      "url": "https://github.com/microsoft/RD-Agent",
+      "purpose": "Follow Microsoft’s agent as it proposes, codes and tests factors and models on Qlib.",
+      "question": "Are generated factors scored on a period the agent never saw while proposing them?",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "vectorbt",
       "name": "VectorBT",
       "area": "Backtesting",
@@ -535,6 +619,17 @@
       "updated": "2026-11-06"
     },
     {
+      "id": "hummingbot",
+      "name": "Hummingbot",
+      "area": "Execution",
+      "url": "https://github.com/hummingbot/hummingbot",
+      "purpose": "Build market making and execution bots that run across centralized and decentralized exchanges.",
+      "question": "What does a strategy do when one venue’s order book feed lags or drops?",
+      "notes": "Bots trade with real funds on connected exchanges. Condor, a separate project, adds Telegram and web controls.",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "interactive-brokers-apis",
       "name": "Interactive Brokers APIs",
       "area": "Execution",
@@ -543,6 +638,16 @@
       "question": "Does a paper account receive live or delayed quotes for the instrument you are studying?",
       "evidence": "Provider documentation",
       "updated": "2026-12-13"
+    },
+    {
+      "id": "pmxt",
+      "name": "pmxt",
+      "area": "Execution",
+      "url": "https://github.com/pmxt-dev/pmxt",
+      "purpose": "Request prediction market data and submit orders to Polymarket, Kalshi and other venues through one interface.",
+      "question": "How does it match one event across venues that word or settle it differently?",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
     },
     {
       "id": "pybit",
@@ -624,6 +729,16 @@
       "question": "Which actions require explicit confirmation, and which can proceed autonomously?",
       "evidence": "Project repository",
       "updated": "2026-11-14"
+    },
+    {
+      "id": "tradememory-protocol",
+      "name": "TradeMemory protocol",
+      "area": "Agent infrastructure",
+      "url": "https://github.com/mnemox-ai/tradememory-protocol",
+      "purpose": "Give a trading agent a local memory of past fills that surfaces losing patterns before it acts.",
+      "question": "Can you see which past trades the agent was shown before each decision?",
+      "evidence": "Project repository",
+      "updated": "2026-12-26"
     },
     {
       "id": "valet",
