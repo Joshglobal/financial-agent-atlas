@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-26",
   "featured": [
     "awesome-chatgpt-trading",
     "deepfinance",
@@ -32,10 +32,10 @@
       "via": "https://x.com/51bodila/status/2131510522814091535",
       "purpose": "Learn quantitative trading with 51bodila’s course, then inspect how a team of agents debates a trade idea.",
       "question": "Can you reproduce one backtest with fixed inputs before the agents interpret its results?",
-      "notes": "The README lists 13 backtests. This atlas has not run them. The separate agent workflow can incur model fees and send live orders through a broker. Check which mode is active.",
-      "updated": "2026-12-13",
+      "notes": "The README lists 13 backtests. This atlas has not run them. The separate trading desk can incur model fees. It places paper orders on Alpaca by default, and live trading stays off until you switch it on.",
+      "updated": "2026-12-26",
       "evidence": "Project repository",
-      "reference": "https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/README.md#L39",
+      "reference": "https://github.com/51bodila/awesome-chatgpt-trading/blob/8c9a1d24c4cd9ac144cdf980c842ee4e40c85daa/README.md#L40",
       "category": "Trading course",
       "caption": "Follow a trade idea from a lesson to a backtest and an agent debate."
     },
@@ -79,10 +79,11 @@
       "name": "Donut D0",
       "area": "Research agents",
       "url": "https://getdonut.ai/",
-      "purpose": "Explore how Donut D0 combines conversational research, market alerts and execution across crypto markets.",
+      "purpose": "Explore how Donut D0 combines conversational research, backtests and execution across crypto, perpetual futures and prediction markets.",
       "question": "Can you enable market monitoring without giving the agent authority to place an order?",
       "evidence": "Product page",
-      "updated": "2026-12-13"
+      "updated": "2026-12-26",
+      "notes": "The product page says trades need confirmation by default."
     },
     {
       "id": "drex-for-finance",
@@ -102,7 +103,8 @@
       "purpose": "Browse Claude Code skills for portfolio analysis, derivatives research and quantitative risk calculations.",
       "question": "Which examples include an independent calculation you can reproduce with the same inputs?",
       "evidence": "Project repository",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "The repository holds a single commit, the v1.0.0 release from March 15, 2026."
     },
     {
       "id": "fingpt",
@@ -115,24 +117,15 @@
       "updated": "2026-11-14"
     },
     {
-      "id": "fiscal-ai",
-      "name": "Fiscal.ai",
-      "area": "Research agents",
-      "url": "https://fiscal.ai/",
-      "purpose": "Review a public company’s reported financial statements alongside analyst estimates in one research terminal.",
-      "question": "Can you retrieve the figures and estimates that were available on a particular past date?",
-      "evidence": "Product page",
-      "updated": "2026-11-06"
-    },
-    {
       "id": "gemini-for-financial-services",
-      "name": "Gemini for financial services",
+      "name": "Gemini Enterprise for Financial Services",
       "area": "Research agents",
       "url": "https://cloud.google.com/ai/financial-services",
-      "purpose": "Explore how financial institutions connect Gemini to research materials for credit and portfolio analysis.",
+      "purpose": "Explore how financial institutions connect Gemini to research materials, skills and a financial research agent for credit and portfolio analysis.",
       "question": "Do retrieved documents respect each analyst’s existing access permissions throughout the workflow?",
       "evidence": "Product page",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "Google lists the offering as a preview."
     },
     {
       "id": "kronos",
@@ -142,38 +135,31 @@
       "purpose": "Explore a forecasting model that takes sequences of market price bars as input.",
       "question": "How do forecasts compare with repeating the last observed price over the same horizon?",
       "evidence": "Project repository",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "The model and fine-tuning scripts are published openly. The last commit before this review was on April 13, 2026."
     },
     {
       "id": "minara",
       "name": "Minara",
       "area": "Research agents",
       "url": "https://minara.ai/",
-      "purpose": "Describe a trading idea in plain language and compare its historical simulation with a buy-and-hold baseline.",
+      "purpose": "Describe a trading idea in plain language, backtest it against a buy-and-hold baseline, and compare automated strategies across crypto, stocks and prediction markets.",
       "question": "Do both simulations start on the same date and use the same fees and reinvestment assumptions?",
       "evidence": "Product page",
-      "updated": "2026-12-13"
+      "updated": "2026-12-26",
+      "notes": "The product pages show order confirmations and an Autopilot mode. Check whether a strategy is simulated or live."
     },
     {
       "id": "senpi",
       "name": "Senpi",
       "area": "Research agents",
       "url": "https://senpi.ai/",
-      "purpose": "Explore an AI trading assistant for Hyperliquid and compare its chat and simulation features.",
+      "purpose": "Explore an AI trading assistant for Hyperliquid that tests strategy variations on a simulated exchange before live trading.",
       "question": "Which actions can the assistant take without requesting a second confirmation?",
       "evidence": "Product page",
-      "updated": "2026-12-13",
-      "reference": "https://senpi.ai/pricing"
-    },
-    {
-      "id": "surf-asksurf",
-      "name": "Surf (AskSurf)",
-      "area": "Research agents",
-      "url": "https://docs.asksurf.ai/overview",
-      "purpose": "Explore crypto wallet activity and US equity data through chat or a data connection.",
-      "question": "Which source and observation time accompany each returned balance or market quote?",
-      "evidence": "Provider documentation",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "reference": "https://senpi.ai/pricing",
+      "notes": "Strategies run first in HyperSim, a simulated exchange using live Hyperliquid prices, and can then trade with your own funds."
     },
     {
       "id": "tradingagents",
@@ -190,10 +176,11 @@
       "name": "Vibe-Trading",
       "area": "Research agents",
       "url": "https://github.com/HKUDS/Vibe-Trading",
-      "purpose": "Follow an agent’s research idea into a historical backtest and inspect the resulting experiment.",
+      "purpose": "Follow an agent’s research idea into a historical backtest, then a paper portfolio, and inspect the resulting experiment.",
       "question": "Can you rerun an experiment with the original data, settings and generated code?",
       "evidence": "Project repository",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "December 2026 releases add paper portfolios and live trading through supported brokers within limits you set. Check which mode is active."
     },
     {
       "id": "alpha-vantage",
@@ -233,7 +220,8 @@
       "purpose": "Retrieve portfolio performance, attribution and risk reports from FactSet through an agent.",
       "question": "Which benchmark, date range and portfolio version underpin the attribution figures?",
       "evidence": "Provider documentation",
-      "updated": "2026-12-13"
+      "updated": "2026-12-26",
+      "notes": "FactSet announced a limited release in June 2026."
     },
     {
       "id": "financial-datasets",
@@ -244,6 +232,16 @@
       "question": "Can each figure be traced to a filing date, reporting period and source document?",
       "evidence": "Product page",
       "updated": "2026-11-06"
+    },
+    {
+      "id": "fiscal-ai",
+      "name": "Fiscal.ai",
+      "area": "Market data",
+      "url": "https://fiscal.ai/",
+      "purpose": "Review a public company’s reported financial statements alongside analyst estimates in a research terminal, data feed or MCP connector.",
+      "question": "Can you retrieve the figures and estimates that were available on a particular past date?",
+      "evidence": "Product page",
+      "updated": "2026-12-26"
     },
     {
       "id": "fred-and-alfred",
@@ -283,17 +281,19 @@
       "purpose": "OpenBB brings financial data from multiple providers into research scripts, dashboards and AI assistants.",
       "question": "Can a researcher identify the original provider and observation timestamp for each data point?",
       "evidence": "Product page",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "In 2026 OpenBB formed the non-profit OpenBQ to steward its technology and announced that it is open-sourcing its full product suite."
     },
     {
       "id": "radon",
       "name": "Radon",
       "area": "Market data",
       "url": "https://radon.run/",
-      "purpose": "Compare options volatility with reported activity from trades that took place away from public exchanges.",
+      "purpose": "Compare options volatility with reported activity from trades that took place away from public exchanges, then see how the terminal turns a view into a defined-risk trade.",
       "question": "How does the terminal distinguish the time of a trade from its reporting time?",
       "evidence": "Product page",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "Order execution runs through Interactive Brokers."
     },
     {
       "id": "s-p-global-ai-data-portal",
@@ -316,6 +316,16 @@
       "updated": "2026-11-06"
     },
     {
+      "id": "surf-asksurf",
+      "name": "Surf (AskSurf)",
+      "area": "Market data",
+      "url": "https://docs.asksurf.ai/overview",
+      "purpose": "Query crypto wallet, token, exchange and prediction market data through chat, an API or an MCP server.",
+      "question": "Which source and observation time accompany each returned balance or market quote?",
+      "evidence": "Provider documentation",
+      "updated": "2026-12-26"
+    },
+    {
       "id": "tardis-dev",
       "name": "Tardis.dev",
       "area": "Market data",
@@ -333,7 +343,8 @@
       "purpose": "Inspect how Deploy Finance delegates trading on Hyperliquid to an agent funded in USDC.",
       "question": "What happens to existing positions and open orders when the user revokes an agent’s permissions?",
       "evidence": "Product page",
-      "updated": "2026-12-13"
+      "updated": "2026-12-26",
+      "notes": "Two agents were live in December 2026: a market-neutral funding rate agent and a directional one with a higher minimum."
     },
     {
       "id": "liminal",
@@ -400,10 +411,11 @@
       "name": "AI-Trader",
       "area": "Backtesting",
       "url": "https://github.com/HKUDS/AI-Trader",
-      "purpose": "Compare agent experiments using tracked runs, paper trading records and a shared leaderboard.",
+      "purpose": "Compare model trading decisions on historical data with the AI-Trader bot, or study how agents share signals and copy trades on AI-Exchange.",
       "question": "Did the compared agents use the same dates, data access, starting balances and transaction costs?",
       "evidence": "Project repository",
-      "updated": "2026-11-14"
+      "updated": "2026-12-26",
+      "notes": "Since December 25, 2026 the repository holds two separate projects. The README says the hosted platform is under maintenance."
     },
     {
       "id": "freqtrade-freqai",
@@ -423,7 +435,8 @@
       "purpose": "The gs-quant toolkit supports financial instrument valuation, risk calculations and historical strategy tests in Python.",
       "question": "Which calculations run locally, and which require access to an external market data service?",
       "evidence": "Project repository",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "Its APIs require client credentials that Goldman Sachs issues to institutional clients."
     },
     {
       "id": "hftbacktest",
@@ -433,7 +446,8 @@
       "purpose": "HftBacktest replays order book data to simulate how queue position and latency affect order fills.",
       "question": "How does the queue model treat cancellations when individual order identifiers are missing?",
       "evidence": "Project repository",
-      "updated": "2026-12-13"
+      "updated": "2026-12-26",
+      "notes": "The repository had no commits between December 23, 2025 and this review."
     },
     {
       "id": "lean-quantconnect",
@@ -453,7 +467,8 @@
       "purpose": "Compare AI-generated strategies in hidden scenarios using an offline simulation of Solana markets.",
       "question": "Can a second run reproduce the same order events from identical inputs?",
       "evidence": "Project repository",
-      "updated": "2026-12-13"
+      "updated": "2026-12-26",
+      "notes": "The README calls live execution an experimental by-product that can submit real transactions on Solana."
     },
     {
       "id": "monte",
@@ -554,20 +569,10 @@
       "name": "True Markets trading API",
       "area": "Execution",
       "url": "https://truemarkets.co/",
-      "purpose": "Compare the ways a trading application or an assistant can submit spot orders to True Markets.",
+      "purpose": "Compare the ways a trading application or an assistant can submit orders for crypto, tokenized stocks and perpetual futures on True Markets.",
       "question": "Can you trace a submitted order through cancellation, rejection and partial fills?",
       "evidence": "Product page",
-      "updated": "2026-11-06"
-    },
-    {
-      "id": "valet",
-      "name": "Valet",
-      "area": "Execution",
-      "url": "https://github.com/pedrobraiti/agentic-trading-mcp",
-      "purpose": "Connect an assistant to quote, position and order tools for equities and spot crypto.",
-      "question": "Can the connection be restricted to reading quotes and positions without granting order permissions?",
-      "evidence": "Project repository",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26"
     },
     {
       "id": "vizier-trading-skill",
@@ -577,7 +582,8 @@
       "purpose": "Trace how Vizier converts Scout research into calculated order quantities for Valet to handle.",
       "question": "Can you inspect rounding, allocation limits and the proposed quantity before any order is submitted?",
       "evidence": "Project repository",
-      "updated": "2026-11-06"
+      "updated": "2026-12-26",
+      "notes": "Paper and shadow modes come first, and live orders wait for your approval by default. No commits since July 13, 2026."
     },
     {
       "id": "alpaca-mcp",
@@ -618,6 +624,17 @@
       "question": "Which actions require explicit confirmation, and which can proceed autonomously?",
       "evidence": "Project repository",
       "updated": "2026-11-14"
+    },
+    {
+      "id": "valet",
+      "name": "Valet",
+      "area": "Agent infrastructure",
+      "url": "https://github.com/pedrobraiti/agentic-trading-mcp",
+      "purpose": "Connect an assistant to quote, position and order tools for Interactive Brokers equities and spot crypto through two MCP servers.",
+      "question": "Can the connection be restricted to reading quotes and positions without granting order permissions?",
+      "evidence": "Project repository",
+      "updated": "2026-12-26",
+      "notes": "Dry-run and paper modes are on by default. Live orders need an explicit setting. No commits since July 13, 2026."
     },
     {
       "id": "xero-mcp",

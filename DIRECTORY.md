@@ -1,6 +1,6 @@
 # Financial Agent Atlas
 
-60 tools · Updated 2026-12-13
+60 tools · Updated 2026-12-26
 
 [Research agents](#research-agents) · [Market data](#market-data) · [Portfolios](#portfolios) · [Backtesting](#backtesting) · [Execution](#execution) · [Agent infrastructure](#agent-infrastructure)
 
@@ -20,11 +20,11 @@ Project repository · 2026-11-14
 
 Learn quantitative trading with 51bodila’s course, then inspect how a team of agents debates a trade idea.
 
-The README lists 13 backtests. This atlas has not run them. The separate agent workflow can incur model fees and send live orders through a broker. Check which mode is active.
+The README lists 13 backtests. This atlas has not run them. The separate trading desk can incur model fees. It places paper orders on Alpaca by default, and live trading stays off until you switch it on.
 
 **Research question** · Can you reproduce one backtest with fixed inputs before the agents interpret its results?
 
-Project repository · 2026-12-13 · [Additional reference](https://github.com/51bodila/awesome-chatgpt-trading/blob/7e7beaeffc283f8b3f93e5bc888138cc217ea233/README.md#L39) · [Original post by @51bodila](https://x.com/51bodila/status/2131510522814091535)
+Project repository · 2026-12-26 · [Additional reference](https://github.com/51bodila/awesome-chatgpt-trading/blob/8c9a1d24c4cd9ac144cdf980c842ee4e40c85daa/README.md#L40) · [Original post by @51bodila](https://x.com/51bodila/status/2131510522814091535)
 
 ### [Claude for Financial Services](https://github.com/anthropics/financial-services)
 
@@ -54,11 +54,13 @@ Benchmark study · 2026-12-13 · [Additional reference](https://arxiv.org/abs/26
 
 ### [Donut D0](https://getdonut.ai/)
 
-Explore how Donut D0 combines conversational research, market alerts and execution across crypto markets.
+Explore how Donut D0 combines conversational research, backtests and execution across crypto, perpetual futures and prediction markets.
+
+The product page says trades need confirmation by default.
 
 **Research question** · Can you enable market monitoring without giving the agent authority to place an order?
 
-Product page · 2026-12-13
+Product page · 2026-12-26
 
 ### [Drex for Finance](https://www.nace.ai/drex/finance)
 
@@ -72,9 +74,11 @@ Product page · 2026-11-06
 
 Browse Claude Code skills for portfolio analysis, derivatives research and quantitative risk calculations.
 
+The repository holds a single commit, the v1.0.0 release from March 15, 2026.
+
 **Research question** · Which examples include an independent calculation you can reproduce with the same inputs?
 
-Project repository · 2026-11-06
+Project repository · 2026-12-26
 
 ### [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT)
 
@@ -84,53 +88,45 @@ Study how financial language models are trained and evaluated on tasks such as s
 
 Project repository · 2026-11-14
 
-### [Fiscal.ai](https://fiscal.ai/)
+### [Gemini Enterprise for Financial Services](https://cloud.google.com/ai/financial-services)
 
-Review a public company’s reported financial statements alongside analyst estimates in one research terminal.
+Explore how financial institutions connect Gemini to research materials, skills and a financial research agent for credit and portfolio analysis.
 
-**Research question** · Can you retrieve the figures and estimates that were available on a particular past date?
-
-Product page · 2026-11-06
-
-### [Gemini for financial services](https://cloud.google.com/ai/financial-services)
-
-Explore how financial institutions connect Gemini to research materials for credit and portfolio analysis.
+Google lists the offering as a preview.
 
 **Research question** · Do retrieved documents respect each analyst’s existing access permissions throughout the workflow?
 
-Product page · 2026-11-06
+Product page · 2026-12-26
 
 ### [Kronos](https://github.com/shiyu-coder/Kronos)
 
 Explore a forecasting model that takes sequences of market price bars as input.
 
+The model and fine-tuning scripts are published openly. The last commit before this review was on April 13, 2026.
+
 **Research question** · How do forecasts compare with repeating the last observed price over the same horizon?
 
-Project repository · 2026-11-06
+Project repository · 2026-12-26
 
 ### [Minara](https://minara.ai/)
 
-Describe a trading idea in plain language and compare its historical simulation with a buy-and-hold baseline.
+Describe a trading idea in plain language, backtest it against a buy-and-hold baseline, and compare automated strategies across crypto, stocks and prediction markets.
+
+The product pages show order confirmations and an Autopilot mode. Check whether a strategy is simulated or live.
 
 **Research question** · Do both simulations start on the same date and use the same fees and reinvestment assumptions?
 
-Product page · 2026-12-13
+Product page · 2026-12-26
 
 ### [Senpi](https://senpi.ai/)
 
-Explore an AI trading assistant for Hyperliquid and compare its chat and simulation features.
+Explore an AI trading assistant for Hyperliquid that tests strategy variations on a simulated exchange before live trading.
+
+Strategies run first in HyperSim, a simulated exchange using live Hyperliquid prices, and can then trade with your own funds.
 
 **Research question** · Which actions can the assistant take without requesting a second confirmation?
 
-Product page · 2026-12-13 · [Additional reference](https://senpi.ai/pricing)
-
-### [Surf (AskSurf)](https://docs.asksurf.ai/overview)
-
-Explore crypto wallet activity and US equity data through chat or a data connection.
-
-**Research question** · Which source and observation time accompany each returned balance or market quote?
-
-Provider documentation · 2026-11-06
+Product page · 2026-12-26 · [Additional reference](https://senpi.ai/pricing)
 
 ### [TradingAgents](https://github.com/TauricResearch/TradingAgents)
 
@@ -142,11 +138,13 @@ Project repository · 2026-12-13
 
 ### [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading)
 
-Follow an agent’s research idea into a historical backtest and inspect the resulting experiment.
+Follow an agent’s research idea into a historical backtest, then a paper portfolio, and inspect the resulting experiment.
+
+December 2026 releases add paper portfolios and live trading through supported brokers within limits you set. Check which mode is active.
 
 **Research question** · Can you rerun an experiment with the original data, settings and generated code?
 
-Project repository · 2026-11-06
+Project repository · 2026-12-26
 
 ## Market data
 
@@ -178,9 +176,11 @@ Product page · 2026-11-06
 
 Retrieve portfolio performance, attribution and risk reports from FactSet through an agent.
 
+FactSet announced a limited release in June 2026.
+
 **Research question** · Which benchmark, date range and portfolio version underpin the attribution figures?
 
-Provider documentation · 2026-12-13
+Provider documentation · 2026-12-26
 
 ### [Financial Datasets](https://www.financialdatasets.ai/)
 
@@ -189,6 +189,14 @@ Match reported company financials and earnings figures to the filings that suppo
 **Research question** · Can each figure be traced to a filing date, reporting period and source document?
 
 Product page · 2026-11-06
+
+### [Fiscal.ai](https://fiscal.ai/)
+
+Review a public company’s reported financial statements alongside analyst estimates in a research terminal, data feed or MCP connector.
+
+**Research question** · Can you retrieve the figures and estimates that were available on a particular past date?
+
+Product page · 2026-12-26
 
 ### [FRED and ALFRED](https://fred.stlouisfed.org/docs/api/fred/)
 
@@ -218,17 +226,21 @@ Product page · 2026-11-06
 
 OpenBB brings financial data from multiple providers into research scripts, dashboards and AI assistants.
 
+In 2026 OpenBB formed the non-profit OpenBQ to steward its technology and announced that it is open-sourcing its full product suite.
+
 **Research question** · Can a researcher identify the original provider and observation timestamp for each data point?
 
-Product page · 2026-11-06
+Product page · 2026-12-26
 
 ### [Radon](https://radon.run/)
 
-Compare options volatility with reported activity from trades that took place away from public exchanges.
+Compare options volatility with reported activity from trades that took place away from public exchanges, then see how the terminal turns a view into a defined-risk trade.
+
+Order execution runs through Interactive Brokers.
 
 **Research question** · How does the terminal distinguish the time of a trade from its reporting time?
 
-Product page · 2026-11-06
+Product page · 2026-12-26
 
 ### [S&amp;P Global AI Data Portal](https://www.spglobal.com/market-intelligence/en/solutions/artificial-intelligence/ai-ready-data)
 
@@ -246,6 +258,14 @@ Retrieve a company’s SEC filings and compare structured accounting facts acros
 
 Provider documentation · 2026-11-06
 
+### [Surf (AskSurf)](https://docs.asksurf.ai/overview)
+
+Query crypto wallet, token, exchange and prediction market data through chat, an API or an MCP server.
+
+**Research question** · Which source and observation time accompany each returned balance or market quote?
+
+Provider documentation · 2026-12-26
+
 ### [Tardis.dev](https://tardis.dev/)
 
 Tardis.dev supplies historical exchange data for reconstructing order books and replaying trades and funding updates.
@@ -260,9 +280,11 @@ Product page · 2026-11-06
 
 Inspect how Deploy Finance delegates trading on Hyperliquid to an agent funded in USDC.
 
+Two agents were live in December 2026: a market-neutral funding rate agent and a directional one with a higher minimum.
+
 **Research question** · What happens to existing positions and open orders when the user revokes an agent’s permissions?
 
-Product page · 2026-12-13
+Product page · 2026-12-26
 
 ### [Liminal](https://liminal.money/)
 
@@ -316,11 +338,13 @@ Project repository · 2026-11-06
 
 ### [AI-Trader](https://github.com/HKUDS/AI-Trader)
 
-Compare agent experiments using tracked runs, paper trading records and a shared leaderboard.
+Compare model trading decisions on historical data with the AI-Trader bot, or study how agents share signals and copy trades on AI-Exchange.
+
+Since December 25, 2026 the repository holds two separate projects. The README says the hosted platform is under maintenance.
 
 **Research question** · Did the compared agents use the same dates, data access, starting balances and transaction costs?
 
-Project repository · 2026-11-14
+Project repository · 2026-12-26
 
 ### [Freqtrade / FreqAI](https://github.com/freqtrade/freqtrade)
 
@@ -334,17 +358,21 @@ Project repository · 2026-12-13
 
 The gs-quant toolkit supports financial instrument valuation, risk calculations and historical strategy tests in Python.
 
+Its APIs require client credentials that Goldman Sachs issues to institutional clients.
+
 **Research question** · Which calculations run locally, and which require access to an external market data service?
 
-Project repository · 2026-11-06
+Project repository · 2026-12-26
 
 ### [HftBacktest](https://github.com/nkaz001/hftbacktest)
 
 HftBacktest replays order book data to simulate how queue position and latency affect order fills.
 
+The repository had no commits between December 23, 2025 and this review.
+
 **Research question** · How does the queue model treat cancellations when individual order identifiers are missing?
 
-Project repository · 2026-12-13
+Project repository · 2026-12-26
 
 ### [LEAN (QuantConnect)](https://github.com/QuantConnect/Lean)
 
@@ -358,9 +386,11 @@ Project repository · 2026-12-13
 
 Compare AI-generated strategies in hidden scenarios using an offline simulation of Solana markets.
 
+The README calls live execution an experimental by-product that can submit real transactions on Solana.
+
 **Research question** · Can a second run reproduce the same order events from identical inputs?
 
-Project repository · 2026-12-13
+Project repository · 2026-12-26
 
 ### [Monte](https://github.com/monad-xyz/monte)
 
@@ -440,27 +470,21 @@ Product page · 2026-11-06
 
 ### [True Markets trading API](https://truemarkets.co/)
 
-Compare the ways a trading application or an assistant can submit spot orders to True Markets.
+Compare the ways a trading application or an assistant can submit orders for crypto, tokenized stocks and perpetual futures on True Markets.
 
 **Research question** · Can you trace a submitted order through cancellation, rejection and partial fills?
 
-Product page · 2026-11-06
-
-### [Valet](https://github.com/pedrobraiti/agentic-trading-mcp)
-
-Connect an assistant to quote, position and order tools for equities and spot crypto.
-
-**Research question** · Can the connection be restricted to reading quotes and positions without granting order permissions?
-
-Project repository · 2026-11-06
+Product page · 2026-12-26
 
 ### [Vizier trading skill](https://github.com/pedrobraiti/vizier-trading-skill)
 
 Trace how Vizier converts Scout research into calculated order quantities for Valet to handle.
 
+Paper and shadow modes come first, and live orders wait for your approval by default. No commits since July 13, 2026.
+
 **Research question** · Can you inspect rounding, allocation limits and the proposed quantity before any order is submitted?
 
-Project repository · 2026-11-06
+Project repository · 2026-12-26
 
 ## Agent infrastructure
 
@@ -495,6 +519,16 @@ Review how an assistant proposes, records and submits trading decisions through 
 **Research question** · Which actions require explicit confirmation, and which can proceed autonomously?
 
 Project repository · 2026-11-14
+
+### [Valet](https://github.com/pedrobraiti/agentic-trading-mcp)
+
+Connect an assistant to quote, position and order tools for Interactive Brokers equities and spot crypto through two MCP servers.
+
+Dry-run and paper modes are on by default. Live orders need an explicit setting. No commits since July 13, 2026.
+
+**Research question** · Can the connection be restricted to reading quotes and positions without granting order permissions?
+
+Project repository · 2026-12-26
 
 ### [Xero MCP](https://github.com/XeroAPI/xero-mcp-server)
 
