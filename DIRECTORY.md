@@ -1,6 +1,6 @@
 # Financial Agent Atlas
 
-71 tools · Updated 2026-12-26
+83 tools · Updated 2026-12-28
 
 [Research agents](#research-agents) · [Market data](#market-data) · [Portfolios](#portfolios) · [Backtesting](#backtesting) · [Execution](#execution) · [Agent infrastructure](#agent-infrastructure)
 
@@ -25,6 +25,14 @@ The README calls it an educational proof of concept that places no real trades. 
 **Research question** · Does the final decision change when you remove one persona agent?
 
 Project repository · 2026-12-26
+
+### [AlphaSift](https://github.com/ZhuLinsen/alphasift)
+
+Screen stocks across seven markets with rules, then let a model re-rank the results and flag red flags in filings.
+
+**Research question** · Does the published paper benchmark enter at the next open, after the screen was produced?
+
+Project repository · 2026-12-28
 
 ### [awesome-chatgpt-trading](https://github.com/51bodila/awesome-chatgpt-trading)
 
@@ -107,6 +115,16 @@ The repository holds a single commit, the v1.0.0 release from March 15, 2026.
 **Research question** · Which examples include an independent calculation you can reproduce with the same inputs?
 
 Project repository · 2026-12-26
+
+### [Finance Agent Benchmark](https://www.vals.ai/benchmarks/fabv2-1)
+
+See how Vals AI scores AI agents on financial analyst tasks such as comparables, precedents and modeling from public filings.
+
+Version 2.1 was updated on December 22, 2026. Its test set is private and graded by a jury of three models.
+
+**Research question** · Which checks count as dealbreakers, and how often does an answer pass every check rather than earn partial credit?
+
+Benchmark study · 2026-12-28
 
 ### [FinGPT](https://github.com/AI4Finance-Foundation/FinGPT)
 
@@ -202,6 +220,14 @@ Combine equity data with exchange rates, commodities and economic indicators in 
 
 Product page · 2026-11-06
 
+### [CoinGecko API](https://github.com/coingecko/coingecko-typescript)
+
+Request cryptocurrency prices and market data from CoinGecko through its TypeScript library or MCP server.
+
+**Research question** · Is a quoted price aggregated across exchanges, and from which time window?
+
+Project repository · 2026-12-28
+
 ### [Cryptofeed](https://github.com/bmoscon/cryptofeed)
 
 Cryptofeed streams trades and order book updates from multiple cryptocurrency exchanges over WebSocket connections.
@@ -252,6 +278,14 @@ Reconstruct what an economic indicator showed on a past date, before later revis
 
 Provider documentation · 2026-11-06
 
+### [Korea Stock MCP](https://github.com/jjlabsio/korea-stock-mcp)
+
+Search Korean company disclosures on DART and fetch KRX trading data through an MCP server.
+
+**Research question** · Does a figure come from the original filing or a later correction, and which reporting period does it cover?
+
+Project repository · 2026-12-28
+
 ### [Loris data API](https://loris.tools/api)
 
 Compare funding snapshots with settlement events, open interest and order book depth.
@@ -267,6 +301,16 @@ Retrieve licensed company estimates, Reuters reporting and fixed income data thr
 **Research question** · Which datasets can the account access, and how recently was each estimate updated?
 
 Product page · 2026-11-06
+
+### [Massive MCP](https://github.com/massive-com/mcp_massive)
+
+Give an assistant access to Massive’s US market data API, formerly Polygon.io, including real-time and tick data.
+
+The README calls the server experimental and subject to breaking changes.
+
+**Research question** · Does each returned price state whether it is real-time, delayed or end of day?
+
+Project repository · 2026-12-28
 
 ### [OpenBB](https://openbb.co/)
 
@@ -340,6 +384,14 @@ Two agents were live in December 2026: a market-neutral funding rate agent and a
 
 Product page · 2026-12-26
 
+### [Ghostfolio](https://github.com/ghostfolio/ghostfolio)
+
+Track holdings, performance and dividends across accounts in open-source wealth management software you can host yourself.
+
+**Research question** · How does the performance figure treat deposits and withdrawals made during the period?
+
+Project repository · 2026-12-28
+
 ### [Liminal](https://liminal.money/)
 
 Compare customized hedged positions on Hyperliquid with the platform’s separately issued tokenized products.
@@ -347,6 +399,16 @@ Compare customized hedged positions on Hyperliquid with the platform’s separat
 **Research question** · What collateral backs each product, and who can redeem it under which conditions?
 
 Product page · 2026-11-06
+
+### [MaverickMCP](https://github.com/wshobson/maverick-mcp)
+
+Keep a local portfolio, watchlist and trade journal that an assistant can analyze, screen and backtest through MCP.
+
+Core tools use Yahoo Finance data through yfinance, an unofficial source.
+
+**Research question** · How does the server handle missing or adjusted prices from its free data source?
+
+Project repository · 2026-12-28
 
 ### [Octav](https://octav.fi/)
 
@@ -372,6 +434,14 @@ QuantStats turns a series of returns into reports covering drawdowns and other m
 
 Project repository · 2026-11-06
 
+### [Riskfolio-Lib](https://github.com/dcajasn/Riskfolio-Lib)
+
+Build portfolios with mean-risk, risk-parity and hierarchical optimization models in Python.
+
+**Research question** · How much do the weights change when you re-estimate inputs on a slightly different date range?
+
+Project repository · 2026-12-28
+
 ### [Silvia](https://www.cfosilvia.com/)
 
 Bring assets and debts together to review how individual balances contribute to total net worth.
@@ -387,6 +457,16 @@ Skfolio lets researchers compare portfolio allocation methods under specified co
 **Research question** · Does each validation split estimate portfolio weights using only observations available before the test period?
 
 Project repository · 2026-11-06
+
+### [Wealthfolio](https://github.com/afadil/wealthfolio)
+
+Track investments, net worth and spending in a local-first desktop and mobile app.
+
+Optional brokerage syncing is read-only.
+
+**Research question** · Which figures depend on a manual entry, and which come from a synced brokerage?
+
+Project repository · 2026-12-28
 
 ## Backtesting
 
@@ -526,6 +606,26 @@ Bots trade with real funds on connected exchanges. Condor, a separate project, a
 
 Project repository · 2026-12-26
 
+### [Hyperliquid Python SDK](https://github.com/hyperliquid-dex/hyperliquid-python-sdk)
+
+Request market data and place orders on Hyperliquid from Python with the exchange’s official SDK.
+
+The examples sign orders with a private key, so they can trade real funds.
+
+**Research question** · Does the agent wallet have only the permissions it needs, separate from the main account key?
+
+Project repository · 2026-12-28
+
+### [ib\_async](https://github.com/ib-api-reloaded/ib_async)
+
+Connect Python code to Interactive Brokers through TWS or IB Gateway with an asynchronous community library.
+
+From December 15, 2026, Interactive Brokers requires TWS or IB Gateway 10.50.1 or later, which only ib\_async 3.x supports.
+
+**Research question** · Does the code confirm whether it is connected to a paper or a live account before sending an order?
+
+Project repository · 2026-12-28
+
 ### [Interactive Brokers APIs](https://www.interactivebrokers.com/campus/ibkr-api-page/web-api-trading/)
 
 Compare Interactive Brokers interfaces for retrieving balances, requesting quotes and managing orders.
@@ -585,6 +685,14 @@ Connect an assistant to Alpaca market data, account information and order functi
 **Research question** · How do you verify that the connected environment is a paper account before testing?
 
 Product page · 2026-11-06
+
+### [Bybit MCP Server](https://github.com/bybit-exchange/trading-mcp)
+
+Connect an assistant to Bybit’s official MCP server for market data, trading, positions and account tools.
+
+**Research question** · Can you give the assistant read-only keys and keep order and withdrawal tools switched off?
+
+Project repository · 2026-12-28
 
 ### [Coinbase AgentKit](https://github.com/coinbase/agentkit)
 
